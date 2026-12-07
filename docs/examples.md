@@ -16,8 +16,9 @@ queries underneath them — including the ones that spent without converting.
 
 > Which products bring in customers who have never bought from us before?
 
-`get_amc_ntb_asins`, one call per month, against `get_product_ads` for spend.
-New-to-brand share by product, next to the share of budget each one takes.
+`get_amc_report(report='ntb_asins')`, one call per month, against
+`get_product_ads` for spend. New-to-brand share by product, next to the share
+of budget each one takes.
 The gap between the two is the interesting part: the product that starts the
 most customer relationships is rarely the one with the most spend behind it.
 
@@ -42,10 +43,10 @@ means two of your own bids in one auction.
 
 > How long do shoppers take between the first ad and the purchase?
 
-`get_amc_time_to_conversion` by position, one call per month. Buckets from
-under a minute to 7+ days. The share landing after a week is the share your
-7-day Sponsored Products report cannot see — and it sets how far ahead of a
-sales event upper-funnel spend should start.
+`get_amc_report(report='time_to_conversion')` by position, one call per
+month. Buckets from under a minute to 7+ days. The share landing after a week
+is the share your 7-day Sponsored Products report cannot see — and it sets how
+far ahead of a sales event upper-funnel spend should start.
 
 ## Products selling with no ad
 

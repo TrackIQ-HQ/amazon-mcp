@@ -65,10 +65,12 @@ integration. [Setup for each client →](docs/setup.md)
 | **Competitors** | Rank, BSR and price for competitor ASINs |
 | **Vendor Central** | Shipped revenue, margin, returns and demand forecasts |
 
-Beyond reading, the MCP can act: create campaigns, add keywords and
-negatives, and change bids, budgets and placements. Available fields and
-actions depend on the Amazon accounts you connect and the integrations you
-enable.
+Beyond reading, the MCP can act: create campaigns and ad groups, add keywords,
+negatives and product ads, and change bids, budgets, states and placement
+modifiers. Every write runs as a dry run first and returns a preview, so your
+assistant shows you what it is about to send and waits for a yes. Available
+fields and actions depend on the Amazon accounts you connect and the
+integrations you enable.
 
 ## The tools
 
@@ -77,13 +79,20 @@ server is connected.
 
 | Group | Tools |
 |---|---|
-| **Account** | `list_marketplaces`, `set_context`, `get_account_overview` |
-| **Products & sales** | `get_product_performance`, `get_product_categories_performance`, `show_products` |
-| **Sponsored Ads** | `get_campaigns`, `get_campaign_groups`, `get_ad_groups`, `get_product_ads`, `get_targets`, `get_search_terms`, `get_portfolios` |
-| **DSP & AMC** | `get_dsp_performance`, `get_amc_ntb_purchases`, `get_amc_ntb_asins`, `get_amc_time_to_conversion`, `get_amc_attribution_paths` |
-| **Search & rank** | `get_search_query_performance`, `get_search_query_cart_analysis`, `get_keyword_rank`, `get_bsr` |
+| **Account** | `list_marketplaces`, `set_context`, `get_account_overview`, `find_entities` |
+| **Products & sales** | `get_product_performance`, `get_product_categories_performance`, `get_profit_loss`, `show_products` |
+| **Sponsored Ads** | `get_campaigns`, `get_campaign_groups`, `get_ad_groups`, `get_product_ads`, `get_targets`, `get_search_terms`, `get_portfolios`, `get_placement_performance`, `get_budget_usage`, `get_change_history` |
+| **DSP & AMC** | `get_dsp_performance`, `get_amc_report` |
+| **Search & rank** | `get_search_query_performance`, `get_search_query_cart_analysis`, `get_keyword_rank`, `get_bsr`, `get_rank_projects` |
 | **Inventory** | `get_inventory_snapshot` |
-| **Vendor Central** | `get_vendor_product_sales`, `get_vendor_inventory_health`, `get_vendor_forecasting` |
+| **Vendor Central** | `get_vendor_report` |
+| **Changing the account** | `create_campaign`, `create_ad_group`, `add_keywords`, `add_negatives`, `add_product_ads`, `update_campaigns`, `update_ad_groups`, `update_targets`, `update_product_ads` |
+| **Settings & agents** | `save_goals`, `save_cogs`, `save_portfolio`, `save_product_category`, `save_rank_project`, `get_agent`, `run_agent` |
+
+`get_amc_report` and `get_vendor_report` each take a `report` argument rather
+than being one tool per question: AMC covers `ntb_asins`, `ntb_purchases`,
+`ntb_customers`, `attribution_paths`, `time_to_conversion`, `branded_keywords`
+and `asin_upselling`; Vendor covers `sales`, `inventory_health` and `forecast`.
 
 [**Tool reference, with the traps in the data →**](docs/tools.md) — what each
 one returns, and the things that bite: tools that default to enabled-only,
@@ -142,9 +151,11 @@ authorise. [Security →](https://trackiq.com/mcp-security)
 **How fresh is it?** Amazon's reporting pipelines settle over hours, not
 seconds, so figures for today keep moving. Judge a day once it is complete.
 
-**Can it change my campaigns?** Yes — write actions cover campaign creation,
-keywords and negatives, bids, budgets and placements. Ask your assistant to
-confirm before it writes.
+**Can it change my campaigns?** Yes — campaign and ad-group creation,
+keywords, negatives and product ads, and bids, budgets, states and placement
+modifiers. Every write defaults to a dry run that returns a preview and sends
+nothing, so you see the exact change before it happens. Creating cannot be
+undone, only paused.
 
 **Does it replace my dashboards?** It replaces the part where you export a
 CSV to answer one question. Ask instead.
